@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}AdminPanelX - User Records{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">User Records</div>
+    <div style="margin-bottom: 20px;">
+        <a href="/dashboard/{{ admin_uuid }}" class="btn">Back to Dashboard</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">Add New Record</div>
+        <form id="addRecordForm">
+            <input type="hidden" id="admin_uuid" value="{{ admin_uuid }}">
+            <input type="hidden" id="user_id" value="{{ user_id }}">
+            <div class="form-group">
+                <label for="product_type">Product Type</label>
+                <input type="text" id="product_type" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" class="form-control" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="weight">Weight</label>
+                <input type="number" id="weight" class="form-control" step="0.01" min="0.01" required>
+            </div>
+            <button type="submit" class="btn">Add Record</button>
+        </form>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <div class="card-header">Existing Records</div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Type</th>
+                        <th>Quantity</th>
+                        <th>Weight</th>
+                        <th>Tax</th>
+                        <th>Created Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsList">
+                    <!-- Records will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Store admin UUID and user ID for JavaScript
+    window.adminUuid = "{{ admin_uuid }}";
+    window.userId = "{{ user_id }}";
+    
+    // Load records when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        loadRecords(window.adminUuid, window.userId);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}AdminPanelX - Home{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">Welcome to AdminPanelX</div>
+    <p>A multi-admin platform where each admin can register/login, manage their own set of users, add product-related records for each user, and perform enable/disable/update operations.</p>
+    <div style="margin-top: 20px;">
+        <a href="/register" class="btn">Register as Admin</a>
+        <a href="/login" class="btn" style="margin-left: 10px;">Login as Admin</a>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <div class="card-header">Features</div>
+    <ul style="list-style-type: disc; padding-left: 20px;">
+        <li>Secure admin registration and login with UUID</li>
+        <li>Each admin can manage their own set of users</li>
+        <li>Add, update, and enable/disable users</li>
+        <li>Manage product records for each user</li>
+        <li>Clean, dark-themed user interface</li>
+    </ul>
+</div>
+{% endblock %}

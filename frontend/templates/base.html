@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}AdminPanelX - Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">Admin Dashboard</div>
+    <div class="dashboard-container">
+        <div class="dashboard-sidebar">
+            <div class="card">
+                <div class="card-header">Users</div>
+                <div id="userList" class="user-list">
+                    <!-- Users will be loaded here -->
+                </div>
+                <div style="margin-top: 15px;">
+                    <a href="/add_user/{{ admin_uuid }}" class="btn">Add New User</a>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard-main">
+            <div class="card">
+                <div class="card-header">User Records</div>
+                <div id="userRecords">
+                    <p>Select a user from the list to view their records</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Store admin UUID for JavaScript
+    window.adminUuid = "{{ admin_uuid }}";
+    
+    // Load users when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        loadUsers(window.adminUuid);
+    });
+</script>
+{% endblock %}
